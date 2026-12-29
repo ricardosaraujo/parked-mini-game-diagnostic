@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Honest parked mini-game diagnostic. This is a real game, declared
+     as one: appCategory=game. It contains no video and requests no
+     internet permission. It is NOT distraction-optimized (no such
+     meta-data), so a car system should block it while driving. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.ricardosaraujo.parkedminigamediagnostic">
+
+    <uses-feature
+        android:name="android.hardware.type.automotive"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:appCategory="game"
+        android:icon="@android:drawable/ic_menu_compass"
+        android:label="Parked Mini Game"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboardHidden"
+            android:exported="true"
+            android:resizeableActivity="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.CAR_LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
